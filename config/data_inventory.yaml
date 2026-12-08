@@ -70,8 +70,8 @@ stage3_meniscus_stage3_5_study3_table1_surface_min_raw:
   classification: "COMSOL Stage 3 meniscus execution (pinned meniscus shape): Table 1 exports signed f_min vs Pc"
   qualified_for_prediction: false
   reasons:
-    - "meniscus shape execution only (no full meniscus.csv table with admissibility/contact-angle/endpoint)"
-    - "pillar height hp is not present in the uploaded exports; min_clearance_m above pillar base remains UNKNOWN"
+    - "meniscus shape execution only (no full meniscus.csv with contact-line endpoint/admissibility/mesh evidence)"
+    - "hp is user-stated (25 um) and unverified in the .mph; clearance is only a processed conditional derivation"
     - "no .mph/run log/screenshots; mesh convergence UNKNOWN"
 
 stage3_meniscus_stage3_5_study3_table2_surface_integration_raw:
@@ -80,8 +80,7 @@ stage3_meniscus_stage3_5_study3_table2_surface_integration_raw:
   classification: "COMSOL Stage 3 meniscus execution (pinned meniscus shape): Table 2 exports meniscus area-factor integral vs Pc"
   qualified_for_prediction: false
   reasons:
-    - "meniscus shape execution only (no full meniscus.csv table with admissibility/contact-angle/endpoint)"
-    - "pillar height hp is not present in the uploaded exports; min_clearance_m above pillar base remains UNKNOWN"
+    - "meniscus shape execution only (no full meniscus.csv with contact-line endpoint/admissibility/mesh evidence)"
     - "no .mph/run log/screenshots; mesh convergence UNKNOWN"
 
 stage3_meniscus_stage3_5_study3_table3_line_integration_raw:
@@ -90,8 +89,7 @@ stage3_meniscus_stage3_5_study3_table3_line_integration_raw:
   classification: "COMSOL Stage 3 meniscus execution (pinned meniscus shape): Table 3 exports pinned contact-line arc length vs Pc"
   qualified_for_prediction: false
   reasons:
-    - "meniscus shape execution only (no full meniscus.csv table with admissibility/contact-angle/endpoint)"
-    - "pillar height hp is not present in the uploaded exports; min_clearance_m above pillar base remains UNKNOWN"
+    - "arc-length only; not a contact-angle/endpoint demonstration"
     - "no .mph/run log/screenshots; mesh convergence UNKNOWN"
 
 stage3_meniscus_stage3_5_study3_table4_surface_max_raw:
@@ -100,8 +98,8 @@ stage3_meniscus_stage3_5_study3_table4_surface_max_raw:
   classification: "COMSOL Stage 3 meniscus execution (pinned meniscus shape): Table 4 exports global max |grad f| vs Pc"
   qualified_for_prediction: false
   reasons:
-    - "meniscus shape execution only (no full meniscus.csv table with admissibility/contact-angle/endpoint)"
-    - "contact-angle/limit criterion cannot be established from global max alone"
+    - "surface-max |grad f| is not identified as the contact-line angle measure"
+    - "exported Pc sweep ends at 2000 Pa below stated Pc_mean ~2177 Pa; contact-line endpoint not demonstrated"
     - "no .mph/run log/screenshots; mesh convergence UNKNOWN"
 
 stage3_meniscus_stage3_5_study3_table7_global_eval_raw:
@@ -110,20 +108,28 @@ stage3_meniscus_stage3_5_study3_table7_global_eval_raw:
   classification: "COMSOL Stage 3 meniscus execution (pinned meniscus shape): Table 7 exports algebraic expression Pc*Ai/gam vs Pc"
   qualified_for_prediction: false
   reasons:
-    - "not sufficient as a geometry qualification signal by itself"
+    - "algebraic consistency with stated gam only; not .mph Parameters verification"
     - "no .mph/run log/screenshots; mesh convergence UNKNOWN"
 
 stage3_meniscus_stage3_5_study3_derived_processed:
   path: data/processed/stage3_meniscus_stage3_5_study3_derived.csv
   data_role: STORED_DERIVED_RESULT
-  classification: "Processed evidence derived from COMSOL Stage 3 meniscus exports: sag magnitude + interface area"
+  classification: "Processed Stage 3 meniscus evidence: sag, conditional clearance (stated hp), interface area, slope diagnostics"
   qualified_for_prediction: false
   reasons:
-    - "still missing required meniscus.csv qualification columns (min_clearance above pillar base, contact-angle measure, admissibility, mesh evidence)"
+    - "clearance uses user-stated hp=25 um (unverified in .mph); contact-line endpoint/admissibility/mesh evidence still missing"
+    - "not a qualified meniscus.csv dataset"
+
+stage3_meniscus_stage3_5_study3_derived_notes:
+  path: data/processed/stage3_meniscus_stage3_5_study3_derived_notes.md
+  data_role: STORED_DERIVED_RESULT
+  classification: "Documents derived expressions/units and user-stated reference Parameters for Stage 3 meniscus evidence"
+  qualified_for_prediction: false
+  reasons: ["documentation of processed evidence only"]
 
 stage3_meniscus_stage3_5_study3_evidence_note:
   path: data/comsol_exports/stage3_meniscus_stage3_5_study3_evidence.md
   data_role: STORED_DERIVED_RESULT
-  classification: "Human-readable evidence note summarizing what was extracted from the Stage 3 meniscus exports and what remains UNKNOWN"
+  classification: "Human-readable evidence note summarizing Stage 3 meniscus exports, stated Parameters, and remaining UNKNOWN items"
   qualified_for_prediction: false
   reasons: ["evidence-only (not a qualified dataset)"]

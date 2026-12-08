@@ -19,9 +19,13 @@ under an imposed electric field.* They are not device predictions.
 
 ## Unit-cell / COMSOL Stage 3 meniscus status (evidence, not qualification)
 
-- **Meniscus execution evidence exists:** uploaded COMSOL Stage 3 meniscus export tables for a pinned meniscus geometry tag `stage3_5` (geometry inferred as `d ≈ 10 µm`, `l ≈ 30 µm`) over **Pc = 0..2000 Pa**.
-- **What remains UNKNOWN / not yet qualified:** the required meniscus-table columns for `docs/cell_table_contract.md` (minimum clearance above the pillar base needs pillar height `hp`, contact-line/endpoint measure + admissibility flags, and mesh convergence of the interface minimum).
-- **Not done yet:** Stage 3H hydraulics extraction and Stage 3E electroosmosis/interface coupling on the same curved menisci.
+- **Meniscus execution evidence exists:** uploaded COMSOL Stage 3 meniscus export tables for geometry tag `stage3_5` over **Pc = 0..2000 Pa** (COMSOL 6.3.0.420; model name `Stage 3 meniscus.mph`).
+- **Reference Parameters (user-stated; not model-verified):** `d=10[um]`, `l=30[um]`, `hp=25[um]`, `gam=0.05892[N/m]`, `theta_r=15[deg]`, `Pc_mean≈2176.56 Pa`, `hmax=1[um]`. Provenance: from the user's Stage 3 setup instructions; not verified against the saved `.mph` or a parameter-table export (`.mph` not provided).
+- **Clearance (conditional):** using stated `hp=25 µm` and exported `f_min`, `clearance = hp + f_min` stays positive through 2000 Pa (≈19.80 µm at 2000 Pa). Derivation lives only in the processed file.
+- **Contact-line / mean-angle endpoint:** **not demonstrated**. Formula `Pc_mean≈2176.56 Pa` is verified algebraically from the stated parameters, but the exported sweep stops at 2000 Pa and no contact-line angle measure/admissibility flags are present.
+- **Still UNKNOWN / not qualified:** mesh convergence; `.mph` location/SHA-256; numerical qualification of a meniscus cell table. Nothing here is marked qualified or experimentally validated.
+- **Separate and not done:** Stage 3H hydraulics; Stage 3E electroosmosis on the same menisci.
+- **Preliminary Stage 4:** setup attempt only. Remaining prerequisites: (1) `hp`/Parameters **stated but unverified in the model**; (2) contact-line/endpoint measure + admissibility for chosen Pc; (3) mesh-convergence evidence for the interface minimum; (4) reusable meniscus geometry (`.mph` or equivalent) + solver/selection evidence.
 
 ## Corrected audit
 

@@ -391,11 +391,14 @@ most extreme curvature (dryout), where meshes struggle most. Do the same.
 
 Status: **pinned-meniscus execution evidence exists, but none of these calculations has been
 fully qualified into a device-ready cell-table dataset yet.** The repository does not include
-the COMSOL `.mph` model file, and the uploaded evidence is limited to Stage 3 meniscus export
-tables (geometry: d ≈ 10 µm, l ≈ 30 µm; pressure sweep Pc = 0..2000 Pa). Missing for
-cell-table qualification: pillar height `hp` (to compute min_clearance above the pillar base),
-contact-line/endpoint measure + admissibility flags, and mesh convergence of the interface
-minimum. This is the list of next required calculations, not a record of work done.
+the COMSOL `.mph` model file. Uploaded evidence is limited to Stage 3 meniscus export tables
+for geometry tag `stage3_5` (pressure sweep Pc = 0..2000 Pa). Reference Parameters from the
+user's Stage 3 setup instructions (not verified against the `.mph`): `d=10[um]`, `l=30[um]`,
+`hp=25[um]`, `gam=0.05892[N/m]`, `theta_r=15[deg]`, `Pc_mean≈2176.56 Pa`, `hmax=1[um]`.
+Conditional clearance (`hp + f_min`) is positive through 2000 Pa. Still missing for
+cell-table qualification: contact-line/endpoint measure + admissibility flags, mesh
+convergence of the interface minimum, and model-file verification of the stated Parameters.
+This is the list of next required calculations, not a record of work done.
 Menu paths are deliberately omitted where they depend on the installed COMSOL version
 (the existing stage-1 export header names COMSOL 6.3.0.420; confirm before relying on any
 menu name). Outputs must satisfy `docs/cell_table_contract.md` and be imported with
@@ -410,10 +413,12 @@ menu name). Outputs must satisfy `docs/cell_table_contract.md` and be imported w
    directed flow does not inherit diagonal symmetry. If the meniscus touches the substrate or a
    contact-line criterion is met before Eq. (3), record that geometry limit with its evidence.
    Evidence uploaded: COMSOL Stage 3 meniscus export tables for geometry tag `stage3_5`
-   were uploaded for `Pc = 0..2000 Pa` (includes `f_min` + interface-area factor + `slope_max`).
-   Still missing for required cell-table qualification: pillar height `hp` (to compute
-   min_clearance above the pillar base), the contact-line/endpoint measure, admissibility
-   flags, and mesh convergence evidence for the interface minimum.
+   for `Pc = 0..2000 Pa` (includes `f_min` + interface-area factor + `slope_max`). Reference
+   `hp=25[um]` is **stated by the user and unverified in the model**; conditional clearance
+   `hp + f_min` stays positive through 2000 Pa (processed derivation only). Contact-line /
+   mean-angle endpoint is **not demonstrated** (`Pc_mean≈2176.56 Pa` from the stated formula,
+   but the sweep ends at 2000 Pa and no contact-line angle/admissibility exports exist). Mesh
+   convergence remains **UNKNOWN**.
 2. **Hydraulics on the same menisci (V2019 Sec. 2.2, Eq. 8).** Pressure-driven flow with no-slip
    solids and a shear-free, impermeable meniscus. Use pressure-periodic full-cell boundaries, or a
    reduced cell justified against a full periodic cell (especially with finite inertia). Export
