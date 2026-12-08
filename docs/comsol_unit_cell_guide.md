@@ -4,7 +4,8 @@ Revision 2026-11-13. This guide is the **single plan** for NANOFAB physical simu
 6.3 runs the physics; Python keeps the hand calculations, limiting-case checks, parameters,
 export processing and plots. The audit behind this revision, with evidence and consequences, is
 `docs/modeling_audit_2026-11.md`. Validation and experiments: `docs/validation_and_experiments.md`.
-Undergraduate Stage 2 task: `docs/stage2_undergrad_assignment.md`.
+Undergraduate Stage 2 task: `docs/stage2_undergrad_assignment.md`. Stage 3 completion
+(including 3H and 3E): `docs/stage3_completion_instructions.md`.
 
 **Nothing in this guide was executed in COMSOL by its author.** COMSOL was not installed in the
 environment that wrote it, and the licensed modules are unknown. Menu paths follow COMSOL 6.3
@@ -36,7 +37,7 @@ yet.
 | 1Q qualification (gradient/inertia, interface bracket, reduced-cell check) | `PROPOSED` | `PROPOSED` (high priority: Re_K ≈ 2-8 at device gradients) |
 | 2 flat-top conduction | Chase `STORED_DERIVED`: model file inspected (hi = 4.2e5, trimmed pillar, hmax sweep 2/1/0.5/0.25 µm solved); the exported values are the automatic mesh and probably 0.25 µm, not a sweep pair (§6) | `PROPOSED` |
 | 2A isothermal EO, flat top | 2D Python limit done (`docs/eo_field_treatment_test.md`); COMSOL `PROPOSED` | 2D Python limit done; COMSOL `PROPOSED` |
-| 3 menisci + transport | `PROPOSED` | `PROPOSED` |
+| 3 menisci + transport | shape partial (`STORED_DERIVED`); 3H/3E `PROPOSED` — finish per `docs/stage3_completion_instructions.md` | `PROPOSED` |
 | 4 evaporation on menisci | `PROPOSED`, blocked for V2019 replication by the accommodation-treatment source gap | `PROPOSED` |
 | 5 property tables | none qualified | none |
 | 6 device (COMSOL effective medium) | `PROPOSED`; Python reduced-order models exist as cross-checks | `PROPOSED`, blocked by unresolved feed, heater, reservoir, substrate |

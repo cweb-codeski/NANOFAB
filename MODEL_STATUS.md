@@ -13,7 +13,8 @@ REPORTED_UNVERIFIED, PROPOSED, ANALYTICAL_ESTIMATE, SYNTHETIC.
 | Stage 2 T_base 381.196 / 381.218 K (Chase, `stage2_flat_interface.mph`) | reference | STORED_DERIVED | model file inspected: hi = 4.2e5, trimmed pillar; the two values are the automatic mesh and probably hmax 0.25 µm (not a sweep pair); the four sweep solutions are stored but unevaluated |
 | Evaporation law vs V2019 thesis Fig. 7 (a = 0.052) | reference | functional match (Python vs digitized author calculation) | not experimental validation; form at other `a` unverified |
 | 2D EO field-treatment test (Python) | both | verified Python model | tall-pillar limit only; COMSOL Stage 2A pending |
-| Stages 1Q, 2A, 3-6 in COMSOL | both | PROPOSED | — |
+| Stage 3 meniscus shape, Pc = 0…2000 Pa (Chase, `Stage 3 meniscus.mph`) | reference | STORED_DERIVED (partial) | sag/area/max-slope/force-identity tables organized under `data/comsol_exports/stage3_raw_chase/` + derived CSV; endpoint (~2177 Pa), mesh study, volume, 3H/3E not done (`data/reported/stage3_chase_from_model_file.md`) |
+| Stages 1Q, 2A, 3H, 3E, 4-6 in COMSOL | both | PROPOSED | Stage 3 shape only is partial above |
 | Anything for 20/50/40 µm from COMSOL | proposed | none | reference results must not be transferred |
 
 No COMSOL model was built or solved during the 2026-11-13 revision (COMSOL not available in that
