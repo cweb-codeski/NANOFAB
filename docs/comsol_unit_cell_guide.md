@@ -389,12 +389,17 @@ most extreme curvature (dryout), where meshes struggle most. Do the same.
 
 ## 10. Checklist: cell tables for the passive device model
 
-Status: **none of these calculations has been run for the device model.** There is no `.mph`
-file in the repository and no execution evidence. This is the list of next required
-calculations, not a record of work done. Menu paths are deliberately omitted where they depend on
-the installed COMSOL version (the existing stage-1 export header names COMSOL 6.3.0.420; confirm
-before relying on any menu name). Outputs must satisfy `docs/cell_table_contract.md` and be
-imported with `analysis/import_cell_tables.py`.
+Status: **pinned-meniscus execution evidence exists, but none of these calculations has been
+fully qualified into a device-ready cell-table dataset yet.** The repository does not include
+the COMSOL `.mph` model file, and the uploaded evidence is limited to Stage 3 meniscus export
+tables (geometry: d ≈ 10 µm, l ≈ 30 µm; pressure sweep Pc = 0..2000 Pa). Missing for
+cell-table qualification: pillar height `hp` (to compute min_clearance above the pillar base),
+contact-line/endpoint measure + admissibility flags, and mesh convergence of the interface
+minimum. This is the list of next required calculations, not a record of work done.
+Menu paths are deliberately omitted where they depend on the installed COMSOL version
+(the existing stage-1 export header names COMSOL 6.3.0.420; confirm before relying on any
+menu name). Outputs must satisfy `docs/cell_table_contract.md` and be imported with
+`analysis/import_cell_tables.py`.
 
 1. **Pinned meniscus (V2019 Sec. 2.1, Eqs. 1-2).** Solve the 3D pinned meniscus from Pc = 0
    through the documented physical limit (Eq. 3), refining the pressure sampling near the limit.
@@ -404,6 +409,11 @@ imported with `analysis/import_cell_tables.py`.
    symmetry region of V2019 Fig. 2(a) is appropriate only where geometry and loading preserve it;
    directed flow does not inherit diagonal symmetry. If the meniscus touches the substrate or a
    contact-line criterion is met before Eq. (3), record that geometry limit with its evidence.
+   Evidence uploaded: COMSOL Stage 3 meniscus export tables for geometry tag `stage3_5`
+   were uploaded for `Pc = 0..2000 Pa` (includes `f_min` + interface-area factor + `slope_max`).
+   Still missing for required cell-table qualification: pillar height `hp` (to compute
+   min_clearance above the pillar base), the contact-line/endpoint measure, admissibility
+   flags, and mesh convergence evidence for the interface minimum.
 2. **Hydraulics on the same menisci (V2019 Sec. 2.2, Eq. 8).** Pressure-driven flow with no-slip
    solids and a shear-free, impermeable meniscus. Use pressure-periodic full-cell boundaries, or a
    reduced cell justified against a full periodic cell (especially with finite inertia). Export

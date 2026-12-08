@@ -63,3 +63,67 @@ vaartstra2019_targets:
   classification: "reported scalar targets plus empty planned digitizations"
   qualified_for_prediction: false
   reasons: ["comparison targets only; blank planned digitization rows are not data"]
+
+stage3_meniscus_stage3_5_study3_table1_surface_min_raw:
+  path: data/comsol_exports/stage3_meniscus_stage3_5_1_study3_table1_surface_min.txt
+  data_role: STORED_DERIVED_RESULT
+  classification: "COMSOL Stage 3 meniscus execution (pinned meniscus shape): Table 1 exports signed f_min vs Pc"
+  qualified_for_prediction: false
+  reasons:
+    - "meniscus shape execution only (no full meniscus.csv table with admissibility/contact-angle/endpoint)"
+    - "pillar height hp is not present in the uploaded exports; min_clearance_m above pillar base remains UNKNOWN"
+    - "no .mph/run log/screenshots; mesh convergence UNKNOWN"
+
+stage3_meniscus_stage3_5_study3_table2_surface_integration_raw:
+  path: data/comsol_exports/stage3_meniscus_stage3_5_2_study3_table2_surface_integration_area_sqrt1_plus_fTx_fTy.txt
+  data_role: STORED_DERIVED_RESULT
+  classification: "COMSOL Stage 3 meniscus execution (pinned meniscus shape): Table 2 exports meniscus area-factor integral vs Pc"
+  qualified_for_prediction: false
+  reasons:
+    - "meniscus shape execution only (no full meniscus.csv table with admissibility/contact-angle/endpoint)"
+    - "pillar height hp is not present in the uploaded exports; min_clearance_m above pillar base remains UNKNOWN"
+    - "no .mph/run log/screenshots; mesh convergence UNKNOWN"
+
+stage3_meniscus_stage3_5_study3_table3_line_integration_raw:
+  path: data/comsol_exports/stage3_meniscus_stage3_5_3_LI_study3_table3_line_integration_contactline_length_um1.txt
+  data_role: STORED_DERIVED_RESULT
+  classification: "COMSOL Stage 3 meniscus execution (pinned meniscus shape): Table 3 exports pinned contact-line arc length vs Pc"
+  qualified_for_prediction: false
+  reasons:
+    - "meniscus shape execution only (no full meniscus.csv table with admissibility/contact-angle/endpoint)"
+    - "pillar height hp is not present in the uploaded exports; min_clearance_m above pillar base remains UNKNOWN"
+    - "no .mph/run log/screenshots; mesh convergence UNKNOWN"
+
+stage3_meniscus_stage3_5_study3_table4_surface_max_raw:
+  path: data/comsol_exports/stage3_meniscus_stage3_5_3_SM_study3_table4_surface_max_gradf_dimless.txt
+  data_role: STORED_DERIVED_RESULT
+  classification: "COMSOL Stage 3 meniscus execution (pinned meniscus shape): Table 4 exports global max |grad f| vs Pc"
+  qualified_for_prediction: false
+  reasons:
+    - "meniscus shape execution only (no full meniscus.csv table with admissibility/contact-angle/endpoint)"
+    - "contact-angle/limit criterion cannot be established from global max alone"
+    - "no .mph/run log/screenshots; mesh convergence UNKNOWN"
+
+stage3_meniscus_stage3_5_study3_table7_global_eval_raw:
+  path: data/comsol_exports/stage3_meniscus_stage3_5_3_GE_study3_table7_global_evaluation_Pc_area_over_gam.txt
+  data_role: STORED_DERIVED_RESULT
+  classification: "COMSOL Stage 3 meniscus execution (pinned meniscus shape): Table 7 exports algebraic expression Pc*Ai/gam vs Pc"
+  qualified_for_prediction: false
+  reasons:
+    - "not sufficient as a geometry qualification signal by itself"
+    - "no .mph/run log/screenshots; mesh convergence UNKNOWN"
+
+stage3_meniscus_stage3_5_study3_derived_processed:
+  path: data/processed/stage3_meniscus_stage3_5_study3_derived.csv
+  data_role: STORED_DERIVED_RESULT
+  classification: "Processed evidence derived from COMSOL Stage 3 meniscus exports: sag magnitude + interface area"
+  qualified_for_prediction: false
+  reasons:
+    - "still missing required meniscus.csv qualification columns (min_clearance above pillar base, contact-angle measure, admissibility, mesh evidence)"
+
+stage3_meniscus_stage3_5_study3_evidence_note:
+  path: data/comsol_exports/stage3_meniscus_stage3_5_study3_evidence.md
+  data_role: STORED_DERIVED_RESULT
+  classification: "Human-readable evidence note summarizing what was extracted from the Stage 3 meniscus exports and what remains UNKNOWN"
+  qualified_for_prediction: false
+  reasons: ["evidence-only (not a qualified dataset)"]

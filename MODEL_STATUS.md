@@ -17,6 +17,12 @@ validation outputs regenerated from the clean checkout match the earlier results
 **Classification of all EO results:** *idealized/conditional electroosmotic hydraulic predictions
 under an imposed electric field.* They are not device predictions.
 
+## Unit-cell / COMSOL Stage 3 meniscus status (evidence, not qualification)
+
+- **Meniscus execution evidence exists:** uploaded COMSOL Stage 3 meniscus export tables for a pinned meniscus geometry tag `stage3_5` (geometry inferred as `d ≈ 10 µm`, `l ≈ 30 µm`) over **Pc = 0..2000 Pa**.
+- **What remains UNKNOWN / not yet qualified:** the required meniscus-table columns for `docs/cell_table_contract.md` (minimum clearance above the pillar base needs pillar height `hp`, contact-line/endpoint measure + admissibility flags, and mesh convergence of the interface minimum).
+- **Not done yet:** Stage 3H hydraulics extraction and Stage 3E electroosmosis/interface coupling on the same curved menisci.
+
 ## Corrected audit
 
 ### Conclusions that changed
